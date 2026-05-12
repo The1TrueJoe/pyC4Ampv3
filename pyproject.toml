@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c4amp"
+version = "0.1.0"
+description = "Direct UDP control library + GUI for the Control4 C4-16AMP3-B multi-channel amplifier"
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
+
+dependencies = [
+	"dearpygui>=1.11,<3",
+]
+
+[project.scripts]
+c4amp-scan  = "c4amp.cli.scan:main"
+c4amp-sniff = "c4amp.cli.sniff:main"
+c4amp-gui   = "c4amp.gui.matrix:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["c4amp*"]
